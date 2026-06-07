@@ -1,0 +1,609 @@
+[6/7/2026 10:29 PM] ⋆𝐍𝐮𝐫𝐢𝐝𝐝𝐢𝐧𝐨𝐯𝐯™⍣: <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NB Test - Matematika Platformasi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid #ff9800;
+        }
+
+        header h1 {
+            color: #ff9800;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #00e5ff;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #ff9800;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e65100;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #00e5ff;
+            color: #000;
+        }
+
+        .topics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .topic-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #ff9800;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        #timer {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff3d00;
+            background: rgba(255,255,255,0.9);
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+        }
+[6/7/2026 10:29 PM] ⋆𝐍𝐮𝐫𝐢𝐝𝐝𝐢𝐧𝐨𝐯𝐯™⍣: .options-block label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .certificate-box {
+            background: #fff;
+            color: #000;
+            padding: 40px;
+            border: 10px double #ff9800;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: left;
+        }
+
+        th {
+            background: #ff9800;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NB testga hush kelibsz</h1>
+    </header>
+
+    <div class="container">
+        
+        <!-- 1-SAHIFA: LOGIN -->
+        <div id="auth-page" class="page active">
+            <h2>Tizimga kirish / Ro‘yxatdan o‘tish</h2>
+            <div class="form-group">
+                <label>Ism va Familiyangiz:</label>
+                <input type="text" id="username" placeholder="Masalan: Ali Valiyev">
+            </div>
+            <div class="form-group">
+                <label>Parol:</label>
+                <input type="password" id="password" placeholder="**">
+            </div>
+            <button onclick="login()">Kirish / Ro‘yxatdan o‘tish</button>
+            <button onclick="openAdmin()" class="btn-secondary" style="margin-left: 10px;">Admin Panel</button>
+        </div>
+
+        <!-- 2-SAHIFA: MAVZULAR -->
+        <div id="topics-page" class="page">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Mavzuni tanlang:</h2>
+                <span id="user-display" style="font-weight: bold; color: #ff9800;"></span>
+            </div>
+            <div class="topics-list" id="topics-container"></div>
+            <button onclick="logout()" class="btn-secondary" style="margin-top: 20px;">Chiqish</button>
+        </div>
+
+        <!-- 3-SAHIFA: TEST -->
+        <div id="test-page" class="page">
+            <div class="test-header">
+                <h3 id="current-topic-title">Mavzu</h3>
+                <div id="timer">Vaqt: 20:00</div>
+            </div>
+            <div id="quiz-container"></div>
+            <button onclick="submitTest()">Testni yakunlash</button>
+        </div>
+
+        <!-- 4-SAHIFA: NATIJA -->
+        <div id="result-page" class="page">
+            <h2>Test Natijasi</h2>
+            <p id="result-text" style="font-size: 1.2rem; margin-bottom: 20px;"></p>
+            <div id="certificate-area" style="display: none;">
+                <div class="certificate-box">
+                    <h1 style="color: #e65100;">SERTIFIKAT</h1>
+                    <p style="margin: 20px 0;">Muvaffaqiyatli topshirilganligi uchun berildi:</p>
+                    <h2 id="cert-name" style="color: #000; font-size: 2rem;"></h2>
+                    <p>Mavzu: <strong id="cert-topic"></strong></p>
+                    <p>Ko'rsatkich: <strong id="cert-score"></strong></p>
+                </div>
+                <button onclick="window.print()" style="margin-top: 20px;" class="btn-secondary">Chopin etish</button>
+            </div>
+            <button onclick="showPage('topics-page')" style="margin-top: 20px;">Mavzularga qaytish</button>
+        </div>
+
+        <!-- 5-SAHIFA: ADMIN -->
+        <div id="admin-page" class="page">
+            <h2>Admin Panel - Natijalar</h2>
+            <table>
+                <thead>
+                    <tr><th>O'quvchi</th><th>Mavzu</th><th>Natija</th><th>Sana</th></tr>
+                </thead>
+                <tbody id="admin-table-body"></tbody>
+            </table>
+            <button onclick="showPage('auth-page')" style="margin-top: 20px;">Orqaga</button>
+        </div>
+
+    </div>
+[6/7/2026 10:29 PM] ⋆𝐍𝐮𝐫𝐢𝐝𝐝𝐢𝐧𝐨𝐯𝐯™⍣: <script>
+        const categories = [
+            "Sonlar va amallar", "Kasrlar", "Foiz", "Daraja va ildizlar", "Algebraik ifodalar", 
+            "Qisqa ko‘paytirish formulalari", "Tenglamalar", "Tengsizliklar", "Tenglamalar sistemasi", 
+            "Funksiyalar", "Progressiyalar", "Logarifmlar", "Ko‘rsatkichli tenglamalar", 
+            "Trigonometrik funksiyalar", "Asosiy formulalar", "Trigonometrik tenglamalar", "Trigonometrik ayniyatlar", 
+            "Uchburchaklar", "Trigonometriya", "Aylana va doira", "Fazoviy geometriya", "Geometriya", 
+            "To‘g‘ri to‘rtburchak, kvadrat", "Parallelogramm, romb, trapetsiya", "Pifagor teoremasi", "Yuzalar", "Hajmlar", 
+            "Fazoviy jismlar (kub, prizma, piramida, silindr, konus, shar)"
+        ];
+
+        let currentUser = "";
+        let currentTopic = "";
+        let timerInterval;
+        let timeLeft = 1200;
+        let generatedQuestions = [];
+
+        window.onload = function() {
+            const container = document.getElementById('topics-container');
+            categories.forEach((topic, index) => {
+                container.innerHTML += 
+                    <div class="topic-card">
+                        <span><strong>${index + 1}.</strong> ${topic} (100 ta test)</span>
+                        <button onclick="startTest('${topic}')">Bo[6/7/2026 10:29 PM] ⋆𝐍𝐮𝐫𝐢𝐝𝐝𝐢𝐧𝐨𝐯𝐯™⍣: <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NB Test - Matematika Platformasi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid #ff9800;
+        }
+
+        header h1 {
+            color: #ff9800;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #00e5ff;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #ff9800;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e65100;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #00e5ff;
+            color: #000;
+        }
+
+        .topics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .topic-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #ff9800;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        #timer {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff3d00;
+            background: rgba(255,255,255,0.9);
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+        }
+[6/7/2026 10:29 PM] ⋆𝐍𝐮𝐫𝐢𝐝𝐝𝐢𝐧𝐨𝐯𝐯™⍣: .options-block label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .certificate-box {
+            background: #fff;
+            color: #000;
+            padding: 40px;
+            border: 10px double #ff9800;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: left;
+        }
+
+        th {
+            background: #ff9800;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NB testga hush kelibsz</h1>
+    </header>
+
+    <div class="container">
+        
+        <!-- 1-SAHIFA: LOGIN -->
+        <div id="auth-page" class="page active">
+            <h2>Tizimga kirish / Ro‘yxatdan o‘tish</h2>
+            <div class="form-group">
+                <label>Ism va Familiyangiz:</label>
+                <input type="text" id="username" placeholder="Masalan: Ali Valiyev">
+            </div>
+            <div class="form-group">
+                <label>Parol:</label>
+                <input type="password" id="password" placeholder="**">
+            </div>
+            <button onclick="login()">Kirish / Ro‘yxatdan o‘tish</button>
+            <button onclick="openAdmin()" class="btn-secondary" style="margin-left: 10px;">Admin Panel</button>
+        </div>
+
+        <!-- 2-SAHIFA: MAVZULAR -->
+        <div id="topics-page" class="page">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Mavzuni tanlang:</h2>
+                <span id="user-display" style="font-weight: bold; color: #ff9800;"></span>
+            </div>
+            <div class="topics-list" id="topics-container"></div>
+            <button onclick="logout()" class="btn-secondary" style="margin-top: 20px;">Chiqish</button>
+        </div>
+
+        <!-- 3-SAHIFA: TEST -->
+        <div id="test-page" class="page">
+            <div class="test-header">
+                <h3 id="current-topic-title">Mavzu</h3>
+                <div id="timer">Vaqt: 20:00</div>
+            </div>
+            <div id="quiz-container"></div>
+            <button onclick="submitTest()">Testni yakunlash</button>
+        </div>
+
+        <!-- 4-SAHIFA: NATIJA -->
+        <div id="result-page" class="page">
+            <h2>Test Natijasi</h2>
+            <p id="result-text" style="font-size: 1.2rem; margin-bottom: 20px;"></p>
+            <div id="certificate-area" style="display: none;">
+                <div class="certificate-box">
+                    <h1 style="color: #e65100;">SERTIFIKAT</h1>
+                    <p style="margin: 20px 0;">Muvaffaqiyatli topshirilganligi uchun berildi:</p>
+                    <h2 id="cert-name" style="color: #000; font-size: 2rem;"></h2>
+                    <p>Mavzu: <strong id="cert-topic"></strong></p>
+                    <p>Ko'rsatkich: <strong id="cert-score"></strong></p>
+                </div>
+                <button onclick="window.print()" style="margin-top: 20px;" class="btn-secondary">Chopin etish</button>
+            </div>
+            <button onclick="showPage('topics-page')" style="margin-top: 20px;">Mavzularga qaytish</button>
+        </div>
+
+        <!-- 5-SAHIFA: ADMIN -->
+        <div id="admin-page" class="page">
+            <h2>Admin Panel - Natijalar</h2>
+            <table>
+                <thead>
+                    <tr><th>O'quvchi</th><th>Mavzu</th><th>Natija</th><th>Sana</th></tr>
+                </thead>
+                <tbody id="admin-table-body"></tbody>
+            </table>
+            <button onclick="showPage('auth-page')" style="margin-top: 20px;">Orqaga</button>
+        </div>
+
+    </div>
+[6/7/2026 10:29 PM] ⋆𝐍𝐮𝐫𝐢𝐝𝐝𝐢𝐧𝐨𝐯𝐯™⍣: <script>
+        const categories = [
+            "Sonlar va amallar", "Kasrlar", "Foiz", "Daraja va ildizlar", "Algebraik ifodalar", 
+            "Qisqa ko‘paytirish formulalari", "Tenglamalar", "Tengsizliklar", "Tenglamalar sistemasi", 
+            "Funksiyalar", "Progressiyalar", "Logarifmlar", "Ko‘rsatkichli tenglamalar", 
+            "Trigonometrik funksiyalar", "Asosiy formulalar", "Trigonometrik tenglamalar", "Trigonometrik ayniyatlar", 
+            "Uchburchaklar", "Trigonometriya", "Aylana va doira", "Fazoviy geometriya", "Geometriya", 
+            "To‘g‘ri to‘rtburchak, kvadrat", "Parallelogramm, romb, trapetsiya", "Pifagor teoremasi", "Yuzalar", "Hajmlar", 
+            "Fazoviy jismlar (kub, prizma, piramida, silindr, konus, shar)"
+        ];
+
+        let currentUser = "";
+        let currentTopic = "";
+        let timerInterval;
+        let timeLeft = 1200;
+        let generatedQuestions = [];
+
+        window.onload = function() {
+            const container = document.getElementById('topics-container');
+            categories.forEach((topic, index) => {
+                container.innerHTML += 
+                    <div class="topic-card">
+                        <span><strong>${index + 1}.</strong> ${topic} (100 ta test)</span>
+                        <button onclick="startTest('${topic}')">Boshlash</button>
+                    </div>
+                ;
+            });
+            loadAdminData();
+        };
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function login() {
+            const name = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            
+            if(name === "" || pass === "") {
+                alert("Iltimos, ism va parol kataklarini to'ldiring!");
+                return;hlash</button>
+                    </div>
+                ;
+            });
+            loadAdminData();
+        };
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function login() {
+            const name = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            
+            if(name === "" || pass === "") {
+                alert("Iltimos, ism va parol kataklarini to'ldiring!");
+                return;
