@@ -1,0 +1,2 @@
+# maths.NB
+STUDY HARD TO LIVE
